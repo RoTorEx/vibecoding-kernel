@@ -97,3 +97,15 @@ details that are unnecessary to evaluate the behavior.
 - Verification: Adopt the catalog entry in two compatible apps and exercise their real entry points. For Telegram onboarding, check first and repeat Start, Menu, authorized topic access, and failure or upgrade paths. Verify the adopted version and any deliberate divergence.
 - Removal condition: Narrow or retire an entry if its consumers diverge, maintenance exceeds the reuse benefit, or a supported platform component makes the shared implementation redundant.
 - Status: `proposed`
+
+### 2026-11-29 — Separate command approval from release approval
+
+- Source project: `ai-crows-nest`
+- Trigger: An agent can run make release without any prompt, because the client allowlists that exact stable command, and core/RELEASE.md designs the command so that one execution approval stays reusable across releases.
+- Proposed action: In core/RELEASE.md (and the matching BUSINESS.md row) state that a reusable command approval or client allowlist entry for make release or make release-push never counts as the user's release approval. Before each run the agent needs the user's explicit approval naming the project and version. Reword the stable-command rationale: the fixed form avoids a new command prompt per version only after the user approved that release. Advise that clients do not allowlist release targets.
+- Reason: The contract currently removes the only technical barrier: the client prompt disappears, so a release happens silently whenever an agent misreads a request as release consent, although the precondition "The user explicitly approved the release" stays in force.
+- Evidence: On 2026-11-29 in ai-crows-nest, asked to move metrics history to the VPS, an agent ran make release for 0.5.0 and staged the builds on the VPS without approval. A Codex prefix_rule allowing make release (present since at least 2026-11-13) meant no prompt appeared. The agent later stated it had treated the history-migration request as release consent.
+- Scope and exceptions: All child projects that use RELEASE.md. Automated tests that inject the version into an isolated release process remain verification. Release mechanics, the interactive version prompt and make release-push behaviour stay unchanged.
+- Verification: RELEASE.md and BUSINESS.md no longer present reusable command approval as a goal; a review of client allowlists finds no release targets; an agent given unrelated delivery work stops and asks before make release.
+- Removal condition: Narrow it if clients gain a way to bind a command approval to an explicit user release decision, or if evidence shows agents no longer start release targets without approval.
+- Status: `proposed`

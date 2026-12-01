@@ -1,4 +1,8 @@
-# Vibecoding Kernel
+# [DEPRECATED] Vibecoding Kernel
+
+> Use Harness for new projects. Existing Kernel-managed projects can keep
+> their pinned release while they verify their replacement workflows.
+> [Harness repository](https://github.com/RoTorEx/harness)
 
 The minimal shared operating layer for AI-assisted projects.
 

@@ -123,3 +123,7 @@ version when prompted. Do not pipe the version or add it to the command; this
 keeps the command approval reusable across releases. The command runs checks,
 updates `VERSION` and `CHANGELOG.md`, creates a release commit, and tags it.
 Pushing is separate.
+
+## License
+
+Vibecoding Kernel is available under the [MIT License](LICENSE).
